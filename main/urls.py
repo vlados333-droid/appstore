@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 
 from . import views
 
@@ -40,4 +40,7 @@ urlpatterns = [
 
     path('app/<int:app_id>/buy/', views.buy_app, name='buy_app'),
     path('purchases/', views.purchases, name='purchases'),
+
+    re_path(r'^dev/(?P<username>[\w.@+-]+)/$', views.dev_page, name='dev_page'),
+    path('my-profile/', views.EditProfileView.as_view(), name='edit_profile'),
 ]
